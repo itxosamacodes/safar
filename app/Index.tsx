@@ -1,9 +1,13 @@
+import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { Image, SafeAreaView, StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 
 const IndexScreen = () => {
   return (
-    <SafeAreaView style={styles.container}>
+    <LinearGradient
+      colors={["#FF6B35", "#6B4CE6", "#0000"]}
+      style={styles.container}
+    >
       <View style={styles.content}>
         <Image
           source={require("../assets/appImgs/logo.png")}
@@ -12,7 +16,7 @@ const IndexScreen = () => {
           accessibilityLabel="App logo"
         />
       </View>
-    </SafeAreaView>
+    </LinearGradient>
   );
 };
 
