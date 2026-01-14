@@ -1,0 +1,112 @@
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import Onboarding from "react-native-onboarding-swiper";
+
+const OnBoarding = () => {
+  const DoneButton = ({ ...props }) => (
+    <TouchableOpacity style={styles.doneButton} {...props}>
+      <Text style={styles.doneText}>Get Started</Text>
+    </TouchableOpacity>
+  );
+  return (
+    <View>
+      <Onboarding
+        DoneButtonComponent={DoneButton}
+        bottomBarHeight={false}
+        bottomBarHeight={100}
+        containerStyles={{ paddingBottom: 30 }}
+        dotContainerStyle={{
+          position: "absolute",
+          bottom: 70, // above button
+          alignSelf: "center",
+        }}
+        dotStyle={{
+          width: 8,
+          height: 8,
+          borderRadius: 4,
+          marginHorizontal: 4,
+          backgroundColor: "#FF6B35",
+        }}
+        pages={[
+          {
+            backgroundColor: "#3e4d08ff",
+            image: (
+              <Image
+                source={require(".././assets/onBoarding/board1.png")}
+                style={styles.boradImg}
+                resizeMode="contain"
+              />
+            ),
+            title: "Book Your Ride Instantly",
+            subtitle:
+              "Reserve a taxi in seconds from your mobile device. See available cars, pick your destination, and get moving effortlessly.",
+          },
+          {
+            backgroundColor: "#5d965dff",
+            image: (
+              <Image
+                source={require(".././assets/onBoarding/board2.png")}
+                style={styles.boradImg}
+                resizeMode="contain"
+              />
+            ),
+            title: "Track Your Ride Live",
+            subtitle:
+              "Follow your ride in real time. Know the exact location, estimated arrival, and stay informed every step of the way.",
+          },
+          {
+            backgroundColor: "#338a99ff",
+            image: (
+              <Image
+                source={require(".././assets/onBoarding/board3.png")}
+                style={styles.boradImg}
+                resizeMode="contain"
+              />
+            ),
+            title: "Safe and Trusted Rides",
+            subtitle:
+              "Our professional drivers ensure secure and reliable journeys. Travel with confidence and peace of mind",
+          },
+          {
+            backgroundColor: "#086de0ff",
+            image: (
+              <Image
+                source={require(".././assets/onBoarding/board4.png")}
+                style={styles.boradImg}
+                resizeMode="contain"
+              />
+            ),
+            title: "Deliveries Made Simple",
+            subtitle:
+              "Send and receive packages with ease. Our app helps you book, track, and manage deliveries quickly and reliably.",
+          },
+        ]}
+      />
+    </View>
+  );
+};
+
+export default OnBoarding;
+
+const styles = StyleSheet.create({
+  //   Conatainer: {
+  //     flex: 1,
+  //     alignItems: "center",
+  //     justifyContent: "center",
+  //   },
+  boradImg: {
+    height: 300,
+    width: 300,
+  },
+  doneButton: {
+    backgroundColor: "#FF6B35",
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    borderRadius: 25,
+    marginRight: 20,
+  },
+  doneText: {
+    color: "#fff",
+    fontWeight: "600",
+    fontSize: 16,
+  },
+});
